@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultra Mega Proxy</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header id="bar" hidden>
+    <button type="button" id="home">Home</button>
+    <button type="button" id="back" aria-label="Back">←</button>
+    <button type="button" id="forward" aria-label="Forward">→</button>
+    <button type="button" id="reload">Reload</button>
+    <form class="go" id="bar-form">
+      <input name="q" aria-label="Web address or search" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </form>
+    <button type="button" id="save">Save</button>
+  </header>
+
+  <main id="start">
+    <h1>Ultra Mega Proxy</h1>
+    <div class="chip">
+      <form class="go" id="start-form">
+        <label for="q">Web address or search</label>
+        <div class="row">
+          <input id="q" name="q" placeholder="wiki.warframe.com" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
+          <button type="submit">Go</button>
+        </div>
+      </form>
+    </div>
+    <section aria-labelledby="saved-title">
+      <h2 id="saved-title">Saved sites</h2>
+      <ul id="sites"></ul>
+    </section>
+    <p class="note">Don't type passwords into sites you open here. UMP doesn't keep cookies, so logins won't work.</p>
+  </main>
+
+  <div id="view" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

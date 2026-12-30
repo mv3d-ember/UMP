@@ -1,0 +1,13 @@
+{
+  "name": "ultra-mega-proxy",
+  "version": "1.0.0",
+  "description": "Ultra Mega Proxy (UMP): a small web proxy with no dependencies",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  }
+}

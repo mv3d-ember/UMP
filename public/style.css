@@ -1,0 +1,122 @@
+/* Colours come from a circuit board: green solder mask, gold pads,
+   white silkscreen print, black chip. */
+:root {
+  --mask: #0c4a35;
+  --mask-deep: #093a2a;
+  --trace: #17664b;
+  --gold: #e0b04a;
+  --silk: #eef3ea;
+  --chip: #151a18;
+  --chip-edge: #35403b;
+  --print: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mask);
+  color: var(--silk);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Start page */
+#start {
+  width: min(44rem, 100%);
+  margin: 0 auto;
+  padding: clamp(2rem, 12vh, 7rem) 1.5rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-family: var(--print);
+  font-size: clamp(1.75rem, 6.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+h2 { margin: 3.5rem 0 0.75rem; font-size: 1.125rem; }
+
+/* The address box is a chip with gold legs along the top and bottom. */
+.chip { position: relative; padding: 14px 0; }
+.chip::before, .chip::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  height: 14px;
+  /* "round" stretches the gaps a little so no pin gets cut off. */
+  background: linear-gradient(90deg, transparent 31%, var(--gold) 31% 69%, transparent 69%) 0 0 / 32px 100% round;
+}
+.chip::before { top: 0; }
+.chip::after { bottom: 0; }
+.chip form { padding: 1.25rem 1.5rem 1.5rem; background: var(--chip); border-radius: 4px; }
+.chip label { display: block; margin-bottom: 0.5rem; }
+.row { display: flex; gap: 0.75rem; }
+
+.go input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  font-family: var(--print);
+  background: #0a0d0c;
+  border: 1px solid #66756e;
+  border-radius: 3px;
+}
+.go input::placeholder { color: #98a59f; }
+
+.row button {
+  padding: 0 1.75rem;
+  font-weight: 700;
+  color: #1d1503;
+  background: var(--gold);
+  border: 0;
+  border-radius: 3px;
+}
+.row button:hover { background: #f0c566; }
+
+/* Saved sites */
+#sites { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--trace); }
+#sites li { display: flex; align-items: center; border-bottom: 1px solid var(--trace); }
+#sites a {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+  padding: 0.75rem 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#sites a:hover { background: var(--mask-deep); }
+#sites a span { font-family: var(--print); font-size: 0.875rem; color: #bcd3c6; }
+#sites button { min-height: 2.75rem; padding: 0 0.75rem; background: none; border: 0; color: #bcd3c6; }
+#sites button:hover { color: var(--silk); text-decoration: underline; }
+.empty { padding: 0.75rem 0.5rem; }
+.note { margin: 2rem 0 0; max-width: 60ch; }
+
+/* Browsing */
+#bar { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem; background: var(--chip); border-bottom: 3px solid var(--gold); }
+#bar button { min-height: 2.5rem; min-width: 2.5rem; padding: 0 0.8rem; background: none; border: 1px solid var(--chip-edge); border-radius: 3px; }
+#bar button:hover { background: #26302c; }
+#bar form { flex: 1 1 14rem; }
+#bar input { height: 2.5rem; padding-block: 0; }
+#view { flex: 1; display: flex; background: #fff; }
+#view iframe { flex: 1; width: 100%; border: 0; }
+
+.error { width: min(36rem, 100%); margin: 0 auto; padding: 15vh 1.5rem; overflow-wrap: anywhere; }
+
+@media (max-width: 34rem) {
+  #bar form { order: 1; flex-basis: 100%; }
+}
